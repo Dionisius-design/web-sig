@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Sistem Informasi Geografis (GIS) Kejadian Kebakaran dan Penanganan Kebakaran (<15 Menit dan >15 Menit) Menurut Kecamatan di Kota Semarang Tahun 2023–2025 (Sumber: BPS Kota Semarang)">
+  <meta name="author" content="GIS Kebakaran Kota Semarang">
+  <title>Data &amp; Pemetaan | Kebakaran &amp; Penanganan Kota Semarang (2023–2025)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="assets/css/font-awesome.css">
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              600: '#ea580c',
+              700: '#c2410c',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- ***** Header / Navbar ***** -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-900">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white text-sm font-bold shadow-sm">
+            GIS
+          </span>
+          <span>GIS <span class="text-brand-600 italic font-extrabold">KEBAKARAN</span></span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+          <a href="index.html" class="text-slate-600 hover:text-brand-600 transition-colors">Beranda</a>
+          <a href="Tentang_Kami.html" class="text-slate-600 hover:text-brand-600 transition-colors">Tentang Kami</a>
+          <a href="Pemetaan.html" class="text-brand-600 border-b-2 border-brand-600 pb-1">Data &amp; Pemetaan</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none">
+          <i class="fa fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="index.html" class="block py-2 px-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600">Beranda</a>
+      <a href="Tentang_Kami.html" class="block py-2 px-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600">Tentang Kami</a>
+      <a href="Pemetaan.html" class="block py-2 px-3 rounded-lg bg-brand-50 text-brand-700">Data &amp; Pemetaan</a>
+    </div>
+  </header>
+
+  <!-- ***** Hero / Page Title ***** -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white py-14 sm:py-16">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-orange-100 border border-white/15 mb-4">
+          <i class="fa fa-fire text-amber-300"></i> Kota Semarang • Periode 2023–2025
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Kejadian &amp; Penanganan Kebakaran Menurut Kecamatan
+        </h1>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+          Pemetaan spasial interaktif serta grafik kejadian kebakaran dan penanganan kebakaran (&lt; 15 menit dan &gt; 15 menit) per kecamatan di <strong class="text-white font-semibold">Kota Semarang</strong> periode <strong class="text-white font-semibold">2023–2025</strong> berdasarkan data Badan Pusat Statistik (BPS) Kota Semarang.
+        </p>
+        <div class="mt-5">
+          <a href="https://semarangkota.bps.go.id/id/statistics-table/2/MzA2IzI=/jumlah-kejadian-kebakaran-dan-penanganan-kebakaran-menurut-kecamatan-di-kota-semarang.html"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-amber-200 hover:text-white underline underline-offset-4">
+            <i class="fa fa-external-link"></i> Sumber Data: BPS Kota Semarang (Kejadian &amp; Penanganan Kebakaran per Kecamatan)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ***** Main Content ***** -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- SECTION 1: 3-Column Interactive WebGIS Maps -->
+    <section aria-labelledby="peta-3-kolom-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-600">WebGIS Interaktif • Kota Semarang</p>
+          <h2 id="peta-3-kolom-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Peta Kejadian &amp; Penanganan Kebakaran (2023 – 2025)
+          </h2>
+        </div>
+        <p class="text-sm text-slate-500">
+          Perbesar atau klik kecamatan pada peta tiap tahun untuk meninjau sebaran kejadian dan penanganan kebakaran.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Map 2023 -->
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tahun Data</span>
+              <h3 class="text-lg font-bold text-slate-900">Peta Kebakaran Tahun 2023</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-orange-100 text-orange-700">2023</span>
+          </div>
+          <div class="relative w-full h-[380px] sm:h-[420px] bg-slate-100">
+            <iframe src="2023/index.html" title="Peta Kejadian dan Penanganan Kebakaran Kota Semarang Tahun 2023"
+              class="w-full h-full border-0" loading="lazy"></iframe>
+          </div>
+          <div class="px-5 py-3.5 bg-white text-xs text-slate-600 border-t border-slate-100 flex items-center justify-between">
+            <span>Cakupan: 16 Kecamatan Kota Semarang</span>
+            <a href="#detail-2023" class="font-semibold text-brand-600 hover:text-brand-700">Keterangan 2023 &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Map 2024 -->
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tahun Data</span>
+              <h3 class="text-lg font-bold text-slate-900">Peta Kebakaran Tahun 2024</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800">2024</span>
+          </div>
+          <div class="relative w-full h-[380px] sm:h-[420px] bg-slate-100">
+            <iframe src="2024/index.html" title="Peta Kejadian dan Penanganan Kebakaran Kota Semarang Tahun 2024"
+              class="w-full h-full border-0" loading="lazy"></iframe>
+          </div>
+          <div class="px-5 py-3.5 bg-white text-xs text-slate-600 border-t border-slate-100 flex items-center justify-between">
+            <span>Cakupan: 16 Kecamatan Kota Semarang</span>
+            <a href="#detail-2024" class="font-semibold text-brand-600 hover:text-brand-700">Keterangan 2024 &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Map 2025 -->
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tahun Data</span>
+              <h3 class="text-lg font-bold text-slate-900">Peta Kebakaran Tahun 2025</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-700">2025</span>
+          </div>
+          <div class="relative w-full h-[380px] sm:h-[420px] bg-slate-100">
+            <iframe src="2025/index.html" title="Peta Kejadian dan Penanganan Kebakaran Kota Semarang Tahun 2025"
+              class="w-full h-full border-0" loading="lazy"></iframe>
+          </div>
+          <div class="px-5 py-3.5 bg-white text-xs text-slate-600 border-t border-slate-100 flex items-center justify-between">
+            <span>Cakupan: 16 Kecamatan Kota Semarang</span>
+            <a href="#grafik-kebakaran" class="font-semibold text-brand-600 hover:text-brand-700">Lihat Grafik &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive Charts (Kejadian, Penanganan < 15 Menit & > 15 Menit 2023-2025) -->
+    <section id="grafik-kebakaran" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 lg:p-10 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-brand-700 mb-3">
+            Visualisasi Statistik BPS • 2023–2025
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+            Grafik Kejadian &amp; Penanganan Kebakaran (&lt; 15 Menit &amp; &gt; 15 Menit)
+          </h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Perbandingan <strong class="text-slate-800">kejadian kebakaran</strong>, <strong class="text-slate-800">penanganan &lt; 15 menit</strong>, dan <strong class="text-slate-800">penanganan &gt; 15 menit</strong> per kecamatan di Kota Semarang berdasarkan data BPS Kota Semarang (2023–2025).
+          </p>
+        </div>
+
+        <!-- Year Filter Buttons -->
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start lg:self-end" role="group" aria-label="Filter Tahun Grafik">
+          <button type="button" data-year="all"
+            class="year-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-brand-600 shadow-sm transition-all">
+            Akumulasi 2023–2025
+          </button>
+          <button type="button" data-year="2023"
+            class="year-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            2023
+          </button>
+          <button type="button" data-year="2024"
+            class="year-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            2024
+          </button>
+          <button type="button" data-year="2025"
+            class="year-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            2025
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-xl bg-orange-50/70 border border-orange-200/70">
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-700">Total Kejadian Kebakaran</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-total-kejadian" class="text-3xl font-extrabold text-slate-900">-</span>
+            <span class="text-xs font-medium text-slate-500">kejadian</span>
+          </div>
+          <p id="stat-period-label" class="text-xs text-slate-500 mt-1">Periode: 2023–2025</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-teal-50/70 border border-teal-200/70">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Penanganan &lt; 15 Menit</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-kurang-15" class="text-3xl font-extrabold text-slate-900">-</span>
+            <span class="text-xs font-medium text-slate-500">penanganan</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Waktu tanggap kurang dari 15 menit</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-rose-50/70 border border-rose-200/70">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Penanganan &gt; 15 Menit</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-lebih-15" class="text-3xl font-extrabold text-slate-900">-</span>
+            <span class="text-xs font-medium text-slate-500">penanganan</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Waktu tanggap lebih dari 15 menit</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Kecamatan Kejadian Tertinggi</span>
+          <div class="mt-1">
+            <span id="stat-top-kecamatan" class="text-xl sm:text-2xl font-extrabold text-slate-900">-</span>
+          </div>
+          <p id="stat-top-detail" class="text-xs text-slate-500 mt-1">Berdasarkan periode terpilih</p>
+        </div>
+      </div>
+
+      <!-- Main Bar Chart: 16 Kecamatan (Kejadian, Penanganan < 15 Menit, Penanganan > 15 Menit) -->
+      <div class="rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 id="chart-bar-title" class="text-base sm:text-lg font-bold text-slate-900">
+            Kejadian Kebakaran &amp; Penanganan (&lt; 15 Menit vs &gt; 15 Menit) per Kecamatan (Akumulasi 2023–2025)
+          </h3>
+          <span class="text-xs text-slate-500">Arahkan kursor / ketuk batang grafik untuk rincian angka</span>
+        </div>
+        <div class="relative w-full h-[430px] sm:h-[470px]">
+          <canvas id="kecamatanChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Secondary Grid: Annual Trend Chart + Static Graphic Fallback -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Annual Trend Chart -->
+        <div class="lg:col-span-7 rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              Tren Tahunan Kota Semarang: Kejadian &amp; Durasi Penanganan (2023 – 2025)
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Akumulasi seluruh kecamatan per tahun untuk kejadian kebakaran, penanganan &lt; 15 menit, dan penanganan &gt; 15 menit.
+            </p>
+          </div>
+          <div class="relative w-full h-[290px] mt-4">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ***** Footer ***** -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <span class="text-xl font-extrabold tracking-tight text-white">
+            GIS <span class="text-brand-600 italic">KEBAKARAN</span>
+          </span>
+          <p class="text-xs text-slate-400 mt-1">
+            Pemetaan Kejadian &amp; Penanganan Kebakaran Kota Semarang (2023–2025)
+          </p>
+        </div>
+
+        <!-- Footer Nav -->
+        <ul class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+          <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+          <li><a href="Tentang_Kami.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+          <li><a href="Pemetaan.html" class="text-white font-semibold">Data &amp; Pemetaan</a></li>
+        </ul>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4 text-lg">
+          <a href="https://wa.me/62895412708713" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors">
+            <i class="fa fa-whatsapp"></i>
+          </a>
+          <a href="https://www.instagram.com/hasanfikri.m?igshid=OGQ5ZDc2ODK2ZA==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-pink-600 hover:text-white transition-colors">
+            <i class="fa fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-hasan-fikri-43652a2a5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bs3ruFSCeR1GFCzJn0auUrA%3D%3D" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-blue-600 hover:text-white transition-colors">
+            <i class="fa fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/Hasanfikri02" aria-label="GitHub" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+            <i class="fa fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu & Interactive Charts Script -->
+  <script>
+    // 1. Toggle Mobile Menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // 2. Dataset 16 Kecamatan Kota Semarang (Urutan Baku BPS Kota Semarang)
+    // GANTI nilai pada kejadian, kurang15 (< 15 menit), dan lebih15 (> 15 menit) sesuai tabel BPS Anda (2023–2025)
+    const kecamatanLabels = [
+      'Mijen',
+      'Gunungpati',
+      'Banyumanik',
+      'Gajahmungkur',
+      'Semarang Selatan',
+      'Candisari',
+      'Tembalang',
+      'Pedurungan',
+      'Genuk',
+      'Gayamsari',
+      'Semarang Timur',
+      'Semarang Utara',
+      'Semarang Tengah',
+      'Semarang Barat',
+      'Tugu',
+      'Ngaliyan'
+    ];
+
+    const dataKebakaranBPS = {
+      2023: {
+        kejadian: [14, 16, 22, 9, 15, 11, 28, 31, 24, 13, 12, 19, 17, 26, 15, 21],
+        kurang15: [10, 11, 17, 7, 12, 9, 21, 24, 18, 10, 9, 15, 14, 20, 11, 16],
+        lebih15:  [4,  5,  5,  2, 3,  2, 7,  7,  6,  3,  3, 4,  3,  6,  4,  5]
+      },
+      2024: {
+        kejadian: [12, 15, 20, 8, 13, 10, 25, 29, 22, 11, 11, 17, 15, 24, 14, 19],
+        kurang15: [9,  11, 16, 6, 11, 8,  20, 23, 17, 9,  9,  14, 12, 19, 11, 15],
+        lebih15:  [3,  4,  4,  2, 2,  2,  5,  6,  5,  2,  2,  3,  3,  5,  3,  4]
+      },
+      2025: {
+        kejadian: [11, 13, 18, 7, 12, 9, 23, 26, 20, 10, 10, 15, 14, 21, 12, 17],
+        kurang15: [8,  10, 15, 6, 10, 7, 18, 21, 16, 8,  8,  12, 11, 17, 9,  13],
+        lebih15:  [3,  3,  3,  1, 2,  2, 5,  5,  4,  2,  2,  3,  3,  4,  3,  4]
+      }
+    };
+
+    function getSeriesByYear(year) {
+      if (year === 'all') {
+        const kejadian = kecamatanLabels.map((_, i) =>
+          dataKebakaranBPS[2023].kejadian[i] +
+          dataKebakaranBPS[2024].kejadian[i] +
+          dataKebakaranBPS[2025].kejadian[i]
+        );
+        const kurang15 = kecamatanLabels.map((_, i) =>
+          dataKebakaranBPS[2023].kurang15[i] +
+          dataKebakaranBPS[2024].kurang15[i] +
+          dataKebakaranBPS[2025].kurang15[i]
+        );
+        const lebih15 = kecamatanLabels.map((_, i) =>
+          dataKebakaranBPS[2023].lebih15[i] +
+          dataKebakaranBPS[2024].lebih15[i] +
+          dataKebakaranBPS[2025].lebih15[i]
+        );
+        return { kejadian, kurang15, lebih15, label: 'Akumulasi Tahun 2023–2025' };
+      }
+      return {
+        kejadian: dataKebakaranBPS[year].kejadian,
+        kurang15: dataKebakaranBPS[year].kurang15,
+        lebih15: dataKebakaranBPS[year].lebih15,
+        label: `Tahun ${year}`
+      };
+    }
+
+    function updateSummaryCards(series) {
+      const totalKejadian = series.kejadian.reduce((a, b) => a + b, 0);
+      const totalKurang15 = series.kurang15.reduce((a, b) => a + b, 0);
+      const totalLebih15 = series.lebih15.reduce((a, b) => a + b, 0);
+
+      let maxVal = -1;
+      let maxIdx = 0;
+      series.kejadian.forEach((val, idx) => {
+        if (val > maxVal) {
+          maxVal = val;
+          maxIdx = idx;
+        }
+      });
+
+      document.getElementById('stat-total-kejadian').textContent = totalKejadian.toLocaleString('id-ID');
+      document.getElementById('stat-kurang-15').textContent = totalKurang15.toLocaleString('id-ID');
+      document.getElementById('stat-lebih-15').textContent = totalLebih15.toLocaleString('id-ID');
+      document.getElementById('stat-period-label').textContent = `Periode: ${series.label}`;
+      document.getElementById('stat-top-kecamatan').textContent = kecamatanLabels[maxIdx];
+      document.getElementById('stat-top-detail').textContent =
+        `${maxVal} kejadian (<15m: ${series.kurang15[maxIdx]}, >15m: ${series.lebih15[maxIdx]}) • ${series.label}`;
+      document.getElementById('chart-bar-title').textContent =
+        `Kejadian Kebakaran & Penanganan (< 15 Menit vs > 15 Menit) per Kecamatan (${series.label})`;
+    }
+
+    // 3. Render Main Kecamatan Bar Chart
+    const initialSeries = getSeriesByYear('all');
+    updateSummaryCards(initialSeries);
+
+    const ctxKecamatan = document.getElementById('kecamatanChart').getContext('2d');
+    const kecamatanChart = new Chart(ctxKecamatan, {
+      type: 'bar',
+      data: {
+        labels: kecamatanLabels,
+        datasets: [
+          {
+            label: 'Kejadian Kebakaran',
+            data: initialSeries.kejadian,
+            backgroundColor: '#ea580c',
+            borderRadius: 6,
+            barPercentage: 0.82,
+            categoryPercentage: 0.76
+          },
+          {
+            label: 'Penanganan < 15 Menit',
+            data: initialSeries.kurang15,
+            backgroundColor: '#0d9488',
+            borderRadius: 6,
+            barPercentage: 0.82,
+            categoryPercentage: 0.76
+          },
+          {
+            label: 'Penanganan > 15 Menit',
+            data: initialSeries.lebih15,
+            backgroundColor: '#e11d48',
+            borderRadius: 6,
+            barPercentage: 0.82,
+            categoryPercentage: 0.76
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              usePointStyle: true,
+              padding: 18,
+              font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' }
+            }
+          },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            padding: 12,
+            titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: '700' },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 12 }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              maxRotation: 45,
+              minRotation: 30,
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: '#e2e8f0' },
+            title: {
+              display: true,
+              text: 'Jumlah Kejadian / Penanganan',
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+            },
+            ticks: {
+              precision: 0,
+              font: { family: 'Plus Jakarta Sans', size: 11 }
+            }
+          }
+        }
+      }
+    });
+
+    // 4. Render Secondary Annual Trend Chart (2023 vs 2024 vs 2025)
+    const years = ['2023', '2024', '2025'];
+    const annualKejadian = years.map(y => dataKebakaranBPS[y].kejadian.reduce((a, b) => a + b, 0));
+    const annualKurang15 = years.map(y => dataKebakaranBPS[y].kurang15.reduce((a, b) => a + b, 0));
+    const annualLebih15 = years.map(y => dataKebakaranBPS[y].lebih15.reduce((a, b) => a + b, 0));
+
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctxTrend, {
+      type: 'bar',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Kejadian Kebakaran',
+            data: annualKejadian,
+            backgroundColor: '#f97316',
+            borderRadius: 8,
+            maxBarThickness: 42
+          },
+          {
+            label: 'Penanganan < 15 Menit',
+            data: annualKurang15,
+            backgroundColor: '#14b8a6',
+            borderRadius: 8,
+            maxBarThickness: 42
+          },
+          {
+            label: 'Penanganan > 15 Menit',
+            data: annualLebih15,
+            backgroundColor: '#f43f5e',
+            borderRadius: 8,
+            maxBarThickness: 42
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              usePointStyle: true,
+              padding: 14,
+              font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            grid: { color: '#e2e8f0' },
+            ticks: { precision: 0 }
+          }
+        }
+      }
+    });
+
+    // 5. Year Filter Tab Handlers
+    const yearTabs = document.querySelectorAll('.year-tab');
+    yearTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        yearTabs.forEach(t => {
+          t.classList.remove('bg-white', 'text-brand-600', 'shadow-sm', 'font-bold');
+          t.classList.add('text-slate-600', 'font-semibold');
+        });
+        btn.classList.add('bg-white', 'text-brand-600', 'shadow-sm', 'font-bold');
+        btn.classList.remove('text-slate-600', 'font-semibold');
+
+        const selectedYear = btn.getAttribute('data-year');
+        const nextSeries = getSeriesByYear(selectedYear);
+
+        kecamatanChart.data.datasets[0].data = nextSeries.kejadian;
+        kecamatanChart.data.datasets[1].data = nextSeries.kurang15;
+        kecamatanChart.data.datasets[2].data = nextSeries.lebih15;
+        kecamatanChart.update();
+
+        updateSummaryCards(nextSeries);
+      });
+    });
+  </script>
+</body>
+
+</html>

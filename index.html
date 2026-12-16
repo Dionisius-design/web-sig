@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Beranda Sistem Informasi Geografis (GIS) Kejadian Kebakaran dan Penanganan Kebakaran Menurut Kecamatan di Kota Semarang Tahun 2023–2025 (Sumber: BPS Kota Semarang)" />
+  <meta name="author" content="GIS Kebakaran Kota Semarang" />
+  <title>Beranda | GIS Kebakaran Kota Semarang (2023–2025)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="assets/css/font-awesome.css" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              600: '#ea580c',
+              700: '#c2410c',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- ***** Header / Navbar ***** -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-900">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white text-sm font-bold shadow-sm">
+            GIS
+          </span>
+          <span>GIS <span class="text-brand-600 italic font-extrabold">KEBAKARAN</span></span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+          <a href="index.html" class="text-brand-600 border-b-2 border-brand-600 pb-1">Beranda</a>
+          <a href="Tentang_Kami.html" class="text-slate-600 hover:text-brand-600 transition-colors">Tentang Kami</a>
+          <a href="Pemetaan.html" class="text-slate-600 hover:text-brand-600 transition-colors">Data &amp; Pemetaan</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none">
+          <i class="fa fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="index.html" class="block py-2 px-3 rounded-lg bg-brand-50 text-brand-700">Beranda</a>
+      <a href="Tentang_Kami.html" class="block py-2 px-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600">Tentang Kami</a>
+      <a href="Pemetaan.html" class="block py-2 px-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600">Data &amp; Pemetaan</a>
+    </div>
+  </header>
+
+  <!-- ***** Hero Banner ***** -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white py-16 sm:py-24">
+    <div class="absolute inset-0 opacity-15 bg-[url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/80 to-brand-900/70"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-orange-100 border border-white/15 mb-5">
+          <i class="fa fa-fire text-amber-300"></i> Kota Semarang • Periode 2023–2025
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Kejadian &amp; Penanganan Kebakaran di Kota Semarang
+        </h1>
+        <p class="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+          Sistem Informasi Geografis (GIS) untuk memantau sebaran <strong class="text-white font-semibold">kejadian kebakaran</strong> serta <strong class="text-white font-semibold">kecepatan penanganan (&lt; 15 menit dan &gt; 15 menit)</strong> menurut 16 kecamatan di Kota Semarang tahun <strong class="text-white font-semibold">2023–2025</strong> berdasarkan data Badan Pusat Statistik (BPS) Kota Semarang.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="Pemetaan.html"
+            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-lg shadow-brand-600/25 transition-all">
+            <i class="fa fa-map"></i> Buka Peta &amp; Grafik Interaktif
+          </a>
+          <a href="Tentang_Kami.html"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/20 transition-all">
+            Tentang Proyek
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ***** Main Content ***** -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- SECTION 1: Ringkasan Cakupan & Peta Cepat 3 Tahun -->
+    <section aria-labelledby="ringkasan-peta-heading" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Ringkasan Spasial</p>
+          <h2 id="ringkasan-peta-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Pemetaan Tahunan 16 Kecamatan (2023 – 2025)
+          </h2>
+        </div>
+        <a href="https://semarangkota.bps.go.id/id/statistics-table/2/MzA2IzI=/jumlah-kejadian-kebakaran-dan-penanganan-kebakaran-menurut-kecamatan-di-kota-semarang.html"
+          target="_blank" rel="noopener noreferrer"
+          class="text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
+          <i class="fa fa-external-link"></i> Sumber: BPS Kota Semarang
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-orange-100 text-orange-700">Tahun 2023</span>
+              <i class="fa fa-map-o text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Peta &amp; Data Kebakaran 2023</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Sebaran kejadian kebakaran serta penanganan (&lt; 15 menit dan &gt; 15 menit) di seluruh kecamatan Kota Semarang tahun 2023.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <a href="2023/index.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700">
+              Buka Peta 2023 &rarr;
+            </a>
+            <a href="Pemetaan.html#detail-2023" class="text-slate-500 hover:text-slate-800">Uraian</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800">Tahun 2024</span>
+              <i class="fa fa-map-o text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Peta &amp; Data Kebakaran 2024</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Dinamika jumlah kejadian kebakaran dan ketepatan waktu penanganan per kecamatan di Kota Semarang tahun 2024.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <a href="2024/index.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700">
+              Buka Peta 2024 &rarr;
+            </a>
+            <a href="Pemetaan.html#detail-2024" class="text-slate-500 hover:text-slate-800">Uraian</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-700">Tahun 2025</span>
+              <i class="fa fa-map-o text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Peta &amp; Data Kebakaran 2025</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Pemetaan lanjutan kejadian kebakaran serta penanganan &lt; 15 menit dan &gt; 15 menit di Kota Semarang tahun 2025.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <a href="2025/index.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700">
+              Buka Peta 2025 &rarr;
+            </a>
+            <a href="Pemetaan.html#detail-2025" class="text-slate-500 hover:text-slate-800">Uraian</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Penjelasan Konteks Kebakaran & Waktu Tanggap -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-brand-700">
+            Tentang Indikator Data
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+            Mengapa Kejadian &amp; Durasi Penanganan Kebakaran Dipetakan?
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            Di wilayah perkotaan seperti <strong class="text-slate-800">Kota Semarang</strong>, kepadatan permukiman, kawasan komersial, serta aktivitas industri memengaruhi tingkat kerawanan kebakaran dan waktu tempuh unit penanganan.
+          </p>
+          <p class="text-slate-600 leading-relaxed">
+            Melalui data BPS Kota Semarang (2023–2025), pemetaan ini memisahkan penanganan menjadi kategori <strong class="text-slate-800">kurang dari 15 menit (&lt; 15 menit)</strong> dan <strong class="text-slate-800">lebih dari 15 menit (&gt; 15 menit)</strong> agar evaluasi kesiapsiagaan antar-kecamatan lebih terukur dan mudah dibandingkan.
+          </p>
+          <div class="pt-2">
+            <a href="Pemetaan.html#grafik-kebakaran"
+              class="inline-flex items-center gap-2 text-sm font-bold text-brand-600 hover:text-brand-700">
+              Lihat Grafik Perbandingan &amp; Statistik <i class="fa fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+            <img src="https://images.unsplash.com/photo-1516533075015-a3838414c3ca?auto=format&fit=crop&w=1000&q=80"
+              alt="Ilustrasi petugas dan armada pemadam kebakaran dalam penanganan darurat"
+              class="w-full h-64 sm:h-72 object-cover" loading="lazy" />
+            <figcaption class="px-4 py-2.5 text-xs text-slate-500 bg-white border-t border-slate-100">
+              Ilustrasi penanganan kebakaran (Sumber foto: Unsplash / Open Source)
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3 Pilar Mitigasi & Penanganan Kebakaran -->
+    <section aria-labelledby="pilar-kebakaran-heading" class="space-y-6">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Kesiapsiagaan Wilayah</p>
+        <h2 id="pilar-kebakaran-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          Fokus Pencegahan, Respons Cepat &amp; Evaluasi Spasial
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80"
+            alt="Ilustrasi pemetaan wilayah dan analisis spasial"
+            class="w-full h-48 object-cover" loading="lazy" />
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Pemetaan Sebaran Kecamatan</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Mengidentifikasi titik konsentrasi kejadian kebakaran di 16 kecamatan Kota Semarang dari tahun 2023 hingga 2025 untuk mendukung prioritas pencegahan.
+              </p>
+            </div>
+            <a href="Pemetaan.html" class="text-sm font-bold text-brand-600 hover:text-brand-700">
+              Selengkapnya &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+            alt="Ilustrasi lingkungan permukiman dan keselamatan bangunan"
+            class="w-full h-48 object-cover" loading="lazy" />
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Pencegahan di Tingkat Lingkungan</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Pemeriksaan instalasi listrik, penyimpanan bahan mudah terbakar, dan jalur akses lingkungan membantu menekan risiko kebakaran sejak dini.
+              </p>
+            </div>
+            <a href="Tentang_Kami.html" class="text-sm font-bold text-brand-600 hover:text-brand-700">
+              Selengkapnya &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+            alt="Ilustrasi analisis grafik dan data waktu tanggap"
+            class="w-full h-48 object-cover" loading="lazy" />
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Evaluasi Waktu Tanggap (&lt;15 &amp; &gt;15 Menit)</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Membandingkan jumlah penanganan kurang dari 15 menit dan lebih dari 15 menit per kecamatan untuk meninjau efektivitas respons lintas tahun.
+              </p>
+            </div>
+            <a href="Pemetaan.html#grafik-kebakaran" class="text-sm font-bold text-brand-600 hover:text-brand-700">
+              Lihat Grafik &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ***** Footer ***** -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <span class="text-xl font-extrabold tracking-tight text-white">
+            GIS <span class="text-brand-600 italic">KEBAKARAN</span>
+          </span>
+          <p class="text-xs text-slate-400 mt-1">
+            Kejadian &amp; Penanganan Kebakaran Kota Semarang (2023–2025)
+          </p>
+        </div>
+
+        <!-- Footer Nav -->
+        <ul class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+          <li><a href="index.html" class="text-white font-semibold">Beranda</a></li>
+          <li><a href="Tentang_Kami.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+          <li><a href="Pemetaan.html" class="hover:text-white transition-colors">Data &amp; Pemetaan</a></li>
+        </ul>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4 text-lg">
+          <a href="https://wa.me/62895412708713" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors">
+            <i class="fa fa-whatsapp"></i>
+          </a>
+          <a href="https://www.instagram.com/hasanfikri.m?igshid=OGQ5ZDc2ODK2ZA==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-pink-600 hover:text-white transition-colors">
+            <i class="fa fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-hasan-fikri-43652a2a5?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bs3ruFSCeR1GFCzJn0auUrA%3D%3D" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-blue-600 hover:text-white transition-colors">
+            <i class="fa fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/Hasanfikri02" aria-label="GitHub" target="_blank" rel="noopener noreferrer"
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+            <i class="fa fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Script -->
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+
+</html>
